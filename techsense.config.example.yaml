@@ -1,0 +1,19 @@
+# TechSense 配置文件示例
+# 将此文件重命名为 techsense.config.yaml 并根据需要修改
+
+# 翻译提供者：mock（本地测试）或 openai-compatible（真实翻译）
+provider: mock
+
+# OpenAI 兼容 API 配置（仅 provider: openai-compatible 时需要）
+# base-url: https://api.openai.com/v1
+# model: gpt-4o-mini
+# api-key: sk-xxx  # 建议使用环境变量 TECHSENSE_API_KEY
+
+# 默认目标语言
+to: zh
+
+# 默认输出模式：clean | explain | beginner
+mode: clean
+
+# 自定义术语表路径
+# glossary: ./tech-glossary.yaml

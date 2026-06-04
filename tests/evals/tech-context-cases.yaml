@@ -1,0 +1,272 @@
+# TechSense Eval Cases
+# Each case: input, expectedDomain, mustInclude, mustNotInclude, mustIncludeAny
+#
+# mustInclude: terms that MUST ALL appear in the translation output
+# mustNotInclude: terms that MUST NOT appear (bad translations)
+# mustIncludeAny: list of groups; at least one term from each group must appear
+#
+# Notes for mock provider:
+# - The mock translator preserves brand names (React, Docker, etc.) and does
+#   glossary-based word replacement for other terms.
+# - Terms in the "preserve" list stay as-is (e.g., useState, props, Hook).
+# - Terms in the "translate" list get replaced (e.g., component→组件).
+# - For real provider, expectations can be stricter.
+
+# ── React ──────────────────────────────────────────────────────────────────────
+
+- input: "Use the `useState` hook to manage component state."
+  expectedDomain: react
+  mustInclude: ["useState"]
+  mustNotInclude: ["挂钩"]
+
+- input: "Pass props from the parent component to the child component."
+  expectedDomain: react
+  mustInclude: ["props", "组件"]
+  mustNotInclude: ["道具"]
+
+- input: "The `useEffect` hook lets you perform side effects in function components."
+  expectedDomain: react
+  mustInclude: ["useEffect"]
+  mustNotInclude: []
+
+- input: "Render the component using JSX syntax."
+  expectedDomain: react
+  mustInclude: ["JSX", "组件"]
+  mustNotInclude: ["零件"]
+
+- input: "The virtual DOM is an in-memory representation of the real DOM."
+  expectedDomain: react
+  mustInclude: ["DOM"]
+  mustNotInclude: []
+
+- input: "Use `useContext` to share state across components without prop drilling."
+  expectedDomain: react
+  mustInclude: ["useContext"]
+  mustNotInclude: []
+
+# ── Vue ────────────────────────────────────────────────────────────────────────
+
+- input: "Use `ref` to create a reactive reference in Vue 3."
+  expectedDomain: vue
+  mustInclude: ["ref", "Vue"]
+  mustNotInclude: []
+
+- input: "The `computed` property automatically tracks its reactive dependencies."
+  expectedDomain: vue
+  mustInclude: ["computed"]
+  mustNotInclude: []
+
+- input: "Use `v-model` for two-way data binding on form inputs."
+  expectedDomain: vue
+  mustInclude: ["v-model"]
+  mustNotInclude: []
+
+# ── Backend ────────────────────────────────────────────────────────────────────
+
+- input: "The middleware intercepts the request before it reaches the route handler."
+  expectedDomain: backend
+  mustInclude: ["中间件", "请求"]
+  mustNotInclude: []
+
+- input: "Configure the Express server to listen on port 3000."
+  expectedDomain: backend
+  mustInclude: ["Express", "服务器"]
+  mustNotInclude: []
+
+- input: "Send a JSON response with the appropriate HTTP status code."
+  expectedDomain: backend
+  mustInclude: ["JSON", "HTTP"]
+  mustNotInclude: []
+
+- input: "The API endpoint returns a list of users."
+  expectedDomain: backend
+  mustInclude: ["API"]
+  mustNotInclude: []
+
+# ── Auth ───────────────────────────────────────────────────────────────────────
+
+- input: "The token is used to authenticate API requests."
+  expectedDomain: auth
+  mustInclude: ["API"]
+  mustNotInclude: ["代币"]
+  mustIncludeAny:
+    - ["token", "令牌", "身份令牌"]
+
+- input: "The JWT token expires after 24 hours."
+  expectedDomain: auth
+  mustInclude: ["JWT"]
+  mustNotInclude: ["代币"]
+  mustIncludeAny:
+    - ["token", "令牌", "身份令牌"]
+
+- input: "Implement OAuth 2.0 for third-party authentication."
+  expectedDomain: auth
+  mustInclude: ["OAuth", "认证"]
+  mustNotInclude: []
+
+- input: "The session stores the user's authentication state."
+  expectedDomain: auth
+  mustInclude: ["认证"]
+  mustNotInclude: []
+
+# ── Docker ─────────────────────────────────────────────────────────────────────
+
+- input: "Build a Docker image using a multi-stage Dockerfile."
+  expectedDomain: docker
+  mustInclude: ["Docker", "Dockerfile"]
+  mustNotInclude: ["图像"]
+
+- input: "Use Docker Compose to define multi-container applications."
+  expectedDomain: docker
+  mustInclude: ["Docker Compose", "容器"]
+  mustNotInclude: []
+
+- input: "Mount a volume to persist data beyond the container lifecycle."
+  expectedDomain: docker
+  mustInclude: ["容器"]
+  mustNotInclude: ["音量"]
+
+- input: "Create a Docker network for inter-container communication."
+  expectedDomain: docker
+  mustInclude: ["Docker", "网络", "容器"]
+  mustNotInclude: []
+
+# ── Git ────────────────────────────────────────────────────────────────────────
+
+- input: "Create a new branch and commit your changes."
+  expectedDomain: git
+  mustInclude: ["分支", "提交"]
+  mustNotInclude: []
+
+- input: "Rebase your feature branch onto the latest main branch."
+  expectedDomain: git
+  mustInclude: ["分支"]
+  mustNotInclude: []
+
+- input: "Merge the pull request after code review."
+  expectedDomain: git
+  mustInclude: []
+  mustNotInclude: []
+  mustIncludeAny:
+    - ["pull request", "拉取请求", "PR", "pull 请求"]
+
+- input: "Clone the repository and install dependencies."
+  expectedDomain: git
+  mustInclude: ["仓库"]
+  mustNotInclude: ["储存库"]
+
+# ── LLM ────────────────────────────────────────────────────────────────────────
+
+- input: "The model has a context window of 128K tokens."
+  expectedDomain: llm
+  mustInclude: ["上下文窗口"]
+  mustNotInclude: ["代币"]
+  mustIncludeAny:
+    - ["tokens", "token", "令牌", "文本切分单位"]
+
+- input: "Fine-tune the model on a custom dataset for better performance."
+  expectedDomain: llm
+  mustInclude: ["微调"]
+  mustNotInclude: []
+
+- input: "Use a system prompt to guide the model's behavior."
+  expectedDomain: llm
+  mustInclude: ["提示词"]
+  mustNotInclude: []
+
+- input: "The inference latency depends on the model size and hardware."
+  expectedDomain: llm
+  mustInclude: ["推理"]
+  mustNotInclude: []
+
+# ── RAG ────────────────────────────────────────────────────────────────────────
+
+- input: "Create an embedding for each document chunk and store it in a vector database."
+  expectedDomain: rag
+  mustInclude: ["向量数据库"]
+  mustNotInclude: []
+  mustIncludeAny:
+    - ["embedding", "嵌入", "向量嵌入"]
+    - ["chunk", "分块", "文档分块"]
+
+- input: "Use retrieval-augmented generation to answer questions from your knowledge base."
+  expectedDomain: rag
+  mustInclude: []
+  mustNotInclude: []
+  mustIncludeAny:
+    - ["检索", "retrieval", "RAG"]
+
+- input: "Split the document into chunks of 512 tokens with overlap."
+  expectedDomain: rag
+  mustInclude: []
+  mustNotInclude: []
+  mustIncludeAny:
+    - ["chunk", "分块", "文档分块"]
+
+# ── Agent ──────────────────────────────────────────────────────────────────────
+
+- input: "The agent uses tool calling to interact with external APIs."
+  expectedDomain: agent
+  mustInclude: []
+  mustNotInclude: []
+  mustIncludeAny:
+    - ["tool calling", "工具调用", "工具调用"]
+
+- input: "Implement a planning mechanism for multi-step task execution."
+  expectedDomain: agent
+  mustInclude: []
+  mustNotInclude: []
+
+- input: "The agent maintains memory across conversation turns."
+  expectedDomain: agent
+  mustInclude: []
+  mustNotInclude: []
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+
+- input: "Install dependencies from `requirements.txt` using pip."
+  expectedDomain: python
+  mustInclude: ["pip", "requirements.txt"]
+  mustNotInclude: []
+
+- input: "Use Django to build a web application."
+  expectedDomain: python
+  mustInclude: ["Django"]
+  mustNotInclude: []
+
+# ── Polysemous words (cross-domain) ───────────────────────────────────────────
+
+- input: "Set the state to trigger a re-render."
+  expectedDomain: react
+  mustInclude: ["渲染"]
+  mustNotInclude: ["国家"]
+
+- input: "The container exposes port 8080 to the host."
+  expectedDomain: docker
+  mustInclude: ["容器"]
+  mustNotInclude: ["集装箱"]
+
+- input: "Commit your changes with a descriptive message."
+  expectedDomain: git
+  mustInclude: ["提交"]
+  mustNotInclude: ["承诺"]
+
+- input: "The branch has diverged from main."
+  expectedDomain: git
+  mustInclude: ["分支"]
+  mustNotInclude: ["树枝"]
+
+- input: "Pull the latest image from the registry."
+  expectedDomain: docker
+  mustInclude: []
+  mustNotInclude: ["图像", "图片"]
+
+- input: "The context window determines how much text the model can process."
+  expectedDomain: llm
+  mustInclude: ["上下文窗口"]
+  mustNotInclude: []
+
+- input: "Each chunk of the document is embedded separately."
+  expectedDomain: rag
+  mustInclude: []
+  mustNotInclude: []
