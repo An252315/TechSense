@@ -1,6 +1,7 @@
 import type { TranslateOptions, TranslateResult, Glossary, Domain } from "../types.js";
 import { BaseTranslator } from "./base.js";
 import { buildSystemPrompt, buildUserPrompt } from "./promptBuilder.js";
+import { detectLanguageMix } from "../context/detectLanguageMix.js";
 
 interface OpenAIResponse {
   choices: Array<{
@@ -111,7 +112,8 @@ export class OpenAICompatibleTranslator extends BaseTranslator {
       );
     }
 
-    const systemPrompt = buildSystemPrompt(domain, glossary, options.mode);
+    const inputLanguage = detectLanguageMix(text);
+    const systemPrompt = buildSystemPrompt(domain, glossary, options.mode, inputLanguage);
     const userPrompt = buildUserPrompt(text);
 
     const url = `${baseUrl.replace(/\/$/, "")}/chat/completions`;

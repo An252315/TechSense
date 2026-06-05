@@ -28,7 +28,7 @@ const domainRules: DomainRule[] = [
   },
   {
     domain: "rag",
-    keywords: ["retrieval", "retrieval-augmented", "retrieve", "retriever", "vector database", "vector search", "rerank", "chunk", "embedding", "rag", "semantic search", "similarity", "knowledge base", "grounded", "grounding", "augmented generation"],
+    keywords: ["retrieval", "retrieval-augmented", "retrieve", "retriever", "vector database", "vector search", "rerank", "chunk", "embedding", "rag", "semantic search", "similarity", "knowledge base", "grounded", "grounding", "augmented generation", "向量数据库", "向量搜索"],
   },
   {
     domain: "agent",

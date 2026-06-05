@@ -270,3 +270,111 @@
   expectedDomain: rag
   mustInclude: []
   mustNotInclude: []
+
+# ── Mixed Chinese-English (中英混合) ──────────────────────────────────────────
+
+# React mixed
+- input: "这个 component 的 state 怎么用 hook 管理？"
+  expectedDomain: react
+  mustInclude: ["组件"]
+  mustNotInclude: ["挂钩", "零件"]
+  mustIncludeAny:
+    - ["状态", "state", "State"]
+    - ["Hook", "hook"]
+
+- input: "帮我看看这个 props 传的对不对，子 component 没渲染出来。"
+  expectedDomain: react
+  mustInclude: ["props"]
+  mustNotInclude: ["道具", "零件"]
+
+- input: "useEffect 的依赖数组怎么写才不会无限循环？"
+  expectedDomain: react
+  mustInclude: ["useEffect"]
+  mustNotInclude: []
+
+# Backend mixed
+- input: "帮我看看这个 middleware 是不是没处理 token 验证？"
+  expectedDomain: auth
+  mustInclude: []
+  mustNotInclude: ["代币", "挂钩"]
+  mustIncludeAny:
+    - ["中间件", "middleware"]
+    - ["token", "令牌", "身份令牌"]
+
+- input: "Express 的路由中间件顺序有要求吗？"
+  expectedDomain: backend
+  mustInclude: ["Express"]
+  mustNotInclude: []
+
+- input: "这个 API endpoint 返回的 JSON 格式不对，帮我看看。"
+  expectedDomain: backend
+  mustInclude: ["API", "JSON"]
+  mustNotInclude: []
+
+# Auth mixed
+- input: "JWT token 过期了怎么自动刷新？"
+  expectedDomain: auth
+  mustInclude: ["JWT"]
+  mustNotInclude: ["代币"]
+  mustIncludeAny:
+    - ["token", "令牌", "身份令牌"]
+
+- input: "OAuth 2.0 的授权码流程和 PKCE 有什么区别？"
+  expectedDomain: auth
+  mustInclude: ["OAuth", "授权"]
+  mustNotInclude: []
+
+# RAG mixed
+- input: "RAG 的 embedding 和 chunk 怎么配合使用？"
+  expectedDomain: rag
+  mustInclude: []
+  mustNotInclude: []
+  mustIncludeAny:
+    - ["embedding", "嵌入", "向量嵌入"]
+    - ["chunk", "分块"]
+
+- input: "向量数据库的相似度搜索用 cosine 还是 dot product？"
+  expectedDomain: rag
+  mustInclude: ["向量数据库"]
+  mustNotInclude: []
+
+# LLM mixed
+- input: "这个模型的 context window 只有 4K，够用吗？"
+  expectedDomain: llm
+  mustInclude: ["上下文窗口"]
+  mustNotInclude: ["代币"]
+
+- input: "fine-tune 的数据集怎么准备效果最好？"
+  expectedDomain: llm
+  mustInclude: ["微调"]
+  mustNotInclude: []
+
+# Docker mixed
+- input: "这个 Docker container 的 volume 挂载路径对吗？"
+  expectedDomain: docker
+  mustInclude: ["Docker"]
+  mustNotInclude: ["集装箱", "音量"]
+  mustIncludeAny:
+    - ["容器", "container", "Container"]
+
+- input: "Dockerfile 里 COPY 和 ADD 有什么区别？"
+  expectedDomain: docker
+  mustInclude: ["Dockerfile"]
+  mustNotInclude: []
+
+# Git mixed
+- input: "git commit 之前要不要先 stash 一下？"
+  expectedDomain: git
+  mustInclude: []
+  mustNotInclude: ["承诺"]
+  mustIncludeAny:
+    - ["提交", "commit"]
+    - ["stash"]
+
+- input: "这个 branch 和 main 有冲突，merge 还是 rebase 好？"
+  expectedDomain: git
+  mustInclude: []
+  mustNotInclude: ["树枝"]
+  mustIncludeAny:
+    - ["分支", "branch"]
+    - ["merge", "rebase", "合并", "变基"]

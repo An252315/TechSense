@@ -1,6 +1,7 @@
 import type { TranslateOptions, TranslateResult, Glossary, Domain, TermExplanation } from "../types.js";
 import { BaseTranslator } from "./base.js";
 import { extractTerms } from "../glossary/extractTerms.js";
+import { detectLanguageMix } from "../context/detectLanguageMix.js";
 
 interface MockEntry {
   translation: string;
@@ -146,6 +147,102 @@ const mockDatabase: Record<string, MockEntry> = {
     beginnerExplanation:
       "JWT 就像一张有时间限制的通行证。服务器给你发一张通行证（token），上面写着你的身份和过期时间。24 小时内你可以用这张通行证访问资源，过期后就需要重新登录获取新的通行证。",
   },
+  // ── Mixed Chinese-English inputs ──────────────────────────────────────────
+  "这个 component 的 state 怎么用 hook 管理？": {
+    translation: "这个组件的状态怎么用 Hook 管理？",
+    terms: [
+      {
+        term: "component",
+        translation: "组件",
+        explanation: "应用中的可复用 UI 单元。",
+      },
+      {
+        term: "state",
+        translation: "状态",
+        explanation: "组件内部维护的、会随交互变化的数据。",
+      },
+      {
+        term: "Hook",
+        explanation: "React 中的一类特殊函数机制，通常保留英文 Hook。",
+        reason: "React 核心概念",
+      },
+    ],
+    beginnerExplanation:
+      "组件（component）就像一个积木块，状态（state）是积木块内部的数据。Hook 是 React 提供的工具，让你在函数组件里管理这些数据。",
+  },
+  "帮我看看这个 middleware 是不是没处理 token 验证？": {
+    translation: "帮我看看这个中间件是不是没处理 token 验证？",
+    terms: [
+      {
+        term: "middleware",
+        translation: "中间件",
+        explanation: "请求进入核心业务逻辑前后的处理层。",
+      },
+      {
+        term: "token",
+        translation: "令牌",
+        explanation: "身份令牌，用于验证用户身份。",
+        reason: "认证语境下指身份令牌",
+      },
+    ],
+    beginnerExplanation:
+      "中间件（middleware）像门卫，请求进来时先过门卫这一关。token 验证就是检查来访者有没有合法的「通行证」。",
+  },
+  "RAG 的 embedding 和 chunk 怎么配合使用？": {
+    translation: "RAG 的 embedding 和 chunk 怎么配合使用？",
+    terms: [
+      {
+        term: "RAG",
+        explanation: "Retrieval-Augmented Generation，检索增强生成。",
+      },
+      {
+        term: "embedding",
+        explanation: "将文本转化为数值向量的技术。",
+        reason: "AI 核心概念，保留英文",
+      },
+      {
+        term: "chunk",
+        explanation: "将长文档切分为较小段落的过程。",
+        reason: "RAG 流程术语，保留英文",
+      },
+    ],
+    beginnerExplanation:
+      "先把文档切成小段（chunk），再把每段变成一组数字（embedding），这样搜索时就能快速找到最相关的内容。",
+  },
+  "这个 Docker container 的 volume 挂载路径对吗？": {
+    translation: "这个 Docker 容器的 volume 挂载路径对吗？",
+    terms: [
+      {
+        term: "container",
+        translation: "容器",
+        explanation: "Docker 运行应用的隔离环境。",
+      },
+      {
+        term: "volume",
+        explanation: "Docker 中用于持久化数据的存储卷。",
+        reason: "Docker 术语，保留英文",
+      },
+    ],
+    beginnerExplanation:
+      "容器（container）像一个独立的小房间，volume 是房间里的「储物柜」，数据存在里面不会因为房间关闭而丢失。",
+  },
+  "git commit 之前要不要先 stash 一下？": {
+    translation: "git commit 之前要不要先 stash 一下？",
+    terms: [
+      {
+        term: "commit",
+        translation: "提交",
+        explanation: "将暂存区的更改保存到本地仓库。",
+      },
+      {
+        term: "stash",
+        explanation: "Git 中临时保存未提交更改的功能。",
+        reason: "Git 命令，保留英文",
+      },
+    ],
+    beginnerExplanation:
+      "commit 是「保存进度」，stash 是「临时存档」。如果你改了一半还没准备好提交，可以先 stash 存起来，等忙完再恢复。",
+  },
 };
 
 /**
@@ -214,6 +311,7 @@ export class MockTranslator extends BaseTranslator {
 
     // Fallback: use glossary to produce a basic translation
     const terms = extractTerms(text, glossary);
+    const inputLang = detectLanguageMix(text);
     let translation = text;
 
     // Apply glossary translations
@@ -230,14 +328,19 @@ export class MockTranslator extends BaseTranslator {
       }
     }
 
+    // For mixed input, preserve the existing Chinese and note it's mixed
+    const beginnerExplanation = options.mode === "beginner"
+      ? inputLang === "mixed"
+        ? `这是一段中英混合的技术文本。以下是关键术语：${terms.map(t => t.term).join("、")}。已有的中文表达保持不变。`
+        : `这是一段关于 ${domain} 的技术文本。以下是关键术语：${terms.map(t => t.term).join("、")}。`
+      : undefined;
+
     return {
       source: text,
       translation,
       domain,
       terms,
-      beginnerExplanation: options.mode === "beginner"
-        ? `这是一段关于 ${domain} 的技术文本。以下是关键术语：${terms.map(t => t.term).join("、")}。`
-        : undefined,
+      beginnerExplanation,
     };
   }
 }

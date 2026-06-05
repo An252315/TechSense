@@ -1,10 +1,20 @@
+<p align="center">
+  <a href="https://www.npmjs.com/package/techsense">
+    <img src="https://img.shields.io/npm/v/techsense?style=for-the-badge&label=NPM&color=cb3837" />
+  </a>
+  <a href="https://github.com/An252315/TechSense/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/An252315/TechSense?style=for-the-badge&label=LICENSE&color=2ecc71" />
+  </a>
+  <img src="https://img.shields.io/badge/NODE-%3E%3D18-339933?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/TYPESCRIPT-CLI-3178c6?style=for-the-badge" />
+</p>
 # TechSense
 
 **技术语境翻译器** — Translate technical English like a developer, not a dictionary.
 
 TechSense 不是普通翻译器。它理解技术语境，知道 Hook 不是"挂钩"，props 不是"道具"，token 在不同场景下含义不同。
 
-> v0.1.0 — 聚焦英文技术文本 → 中文开发者表达
+> v0.1.1 — 支持中英混合输入，聚焦英文技术文本 → 中文开发者表达
 
 ---
 
@@ -42,6 +52,7 @@ TechSense 是专为中文开发者设计的**技术语境翻译器**：
 | `The container exposes a port` | **集装箱**暴露端口 | **容器**暴露端口 |
 
 TechSense 的核心能力：
+- **中英混合支持**：理解中文开发者常见的中英混合表达，保留已有中文，翻译英文技术片段
 - **上下文感知**：同一个词在不同领域有不同翻译（token 在 LLM 中是"文本切分单位"，在 Auth 中是"身份令牌"）
 - **代码保护**：inline code、code block、URL、文件路径永不翻译
 - **Markdown 保真**：翻译后自动检查 code block、URL、frontmatter 是否被破坏
@@ -120,6 +131,61 @@ techsense translate "The model has a context window of 128K tokens." --mode expl
 # → 该模型拥有 128K tokens 的上下文窗口。
 # → 📖 tokens：大模型处理文本的基本单位。
 ```
+
+### 中英混合输入
+
+中文开发者经常用中英混合的方式交流技术。TechSense 能理解这种表达，保留已有的中文，翻译英文技术片段：
+
+```bash
+techsense translate "这个 component 的 state 怎么用 hook 管理？"
+
+── React ──
+
+这个组件的状态怎么用 Hook 管理？
+```
+
+```bash
+techsense translate "帮我看看这个 middleware 是不是没处理 token 验证？" --mode explain
+
+── Auth ──
+
+帮我看看这个中间件是不是没处理 token 验证？
+
+📖 术语解释：
+  • middleware → 中间件：请求进入核心业务逻辑前后的处理层。
+  • token → 令牌：身份令牌，用于验证用户身份。
+```
+
+```bash
+techsense translate "RAG 的 embedding 和 chunk 怎么配合使用？"
+
+── RAG / AI ──
+
+RAG 的 embedding 和 chunk 怎么配合使用？
+```
+
+```bash
+techsense translate "这个 Docker container 的 volume 挂载路径对吗？"
+
+── Docker ──
+
+这个 Docker 容器的 volume 挂载路径对吗？
+```
+
+```bash
+techsense translate "git commit 之前要不要先 stash 一下？"
+
+── Git ──
+
+git commit 之前要不要先 stash 一下？
+```
+
+TechSense 处理中英混合输入的原则：
+- ✅ 保留已有的自然中文表达
+- ✅ 翻译英文技术片段为中文术语
+- ✅ 统一术语风格（hook → Hook，component → 组件）
+- ✅ 不把整句改写成僵硬书面语
+- ✅ 代码、inline code、命令、路径仍然保护不翻译
 
 ### Markdown 文件翻译
 
@@ -299,7 +365,7 @@ npm run eval:mock
 npm run eval:real
 ```
 
-44 条 eval cases 覆盖 10 个领域 + 7 个多义词场景。详见 [eval-results.md](./eval-results.md)。
+59 条 eval cases 覆盖 10 个领域 + 7 个多义词场景 + 15 条中英混合场景。详见 [eval-results.md](./eval-results.md)。
 
 无 API Key 时 `eval:real` 会友好跳过。
 
@@ -311,7 +377,7 @@ npm run eval:real
 npm install          # 安装依赖
 npm run build        # 构建
 npm test             # 运行测试
-npm run eval:mock    # 运行 eval（44 cases）
+npm run eval:mock    # 运行 eval（59 cases）
 npm run smoke        # npm pack 冒烟测试
 npm run sample:mock  # 翻译 samples/ 示例文件
 npm run typecheck    # 类型检查
@@ -327,7 +393,7 @@ npm run dev -- translate "Hello"  # 开发模式
 ```bash
 npm run build        # 构建成功
 npm test             # 所有测试通过
-npm run eval:mock    # 44 eval cases 全部通过
+npm run eval:mock    # 59 eval cases 全部通过
 npm run smoke        # npm pack → 安装 → CLI 可用
 npm run sample:mock  # samples/ 翻译，fidelity 0 warnings
 ```
@@ -350,7 +416,7 @@ npm run eval:real
 
 - [ ] `npm run build` 无错误
 - [ ] `npm test` 全部通过
-- [ ] `npm run eval:mock` 44/44 通过
+- [ ] `npm run eval:mock` 59/59 通过
 - [ ] `npm run smoke` 通过（npm pack 安装后 CLI 可用）
 - [ ] `npm run sample:mock` 通过（fidelity 0 warnings）
 - [ ] auth 领域优先级正确（token + authenticate → auth，不是 backend）
@@ -387,6 +453,9 @@ TechSense 是**开发者工具**，用于翻译 README、文档、注释、技�
 - [x] v0.1.0: Auth 领域优先级
 - [x] v0.1.0: 样例文件（samples/）
 - [x] v0.1.0: 发布验证流程
+- [x] v0.1.1: 中英混合输入支持
+- [x] v0.1.1: 语言混合检测（detectLanguageMix）
+- [x] v0.1.1: 中英混合 eval cases（15 条）
 - [ ] P1: 真实 API 集成测试
 - [ ] P1: 翻译缓存
 - [ ] P2: Web UI

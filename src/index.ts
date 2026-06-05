@@ -1,6 +1,7 @@
 // Core types
 export type {
   OutputMode,
+  InputLanguage,
   Domain,
   TranslateOptions,
   TermExplanation,
@@ -23,6 +24,7 @@ export { extractTerms } from "./glossary/extractTerms.js";
 export { detectDomain } from "./context/detectDomain.js";
 export { detectFramework, getDomainLabel } from "./context/detectFramework.js";
 export { classifyTerm } from "./context/termClassifier.js";
+export { detectLanguageMix } from "./context/detectLanguageMix.js";
 
 // Translator
 export { BaseTranslator } from "./translator/base.js";

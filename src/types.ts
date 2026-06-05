@@ -1,5 +1,7 @@
 export type OutputMode = "clean" | "explain" | "beginner";
 
+export type InputLanguage = "english" | "chinese" | "mixed";
+
 export type Domain =
   | "react"
   | "vue"

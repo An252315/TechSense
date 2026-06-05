@@ -1,6 +1,6 @@
 {
   "name": "techsense",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Translate technical English like a developer, not a dictionary.",
   "type": "module",
   "main": "dist/index.js",

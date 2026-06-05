@@ -1,4 +1,4 @@
-import type { OutputMode, Domain, Glossary, TranslateOptions } from "../types.js";
+import type { OutputMode, Domain, Glossary, TranslateOptions, InputLanguage } from "../types.js";
 import { getDomainLabel } from "../context/detectFramework.js";
 
 /**
@@ -14,7 +14,7 @@ function getTokenInstruction(domain: Domain): string {
   return "- token 需根据语境判断：LLM 语境指文本切分单位，认证语境指身份令牌";
 }
 
-export function buildSystemPrompt(domain: Domain, glossary: Glossary, mode: OutputMode): string {
+export function buildSystemPrompt(domain: Domain, glossary: Glossary, mode: OutputMode, inputLanguage: InputLanguage = "english"): string {
   const domainLabel = getDomainLabel(domain);
 
   const preserveTerms = glossary.preserve.join(", ");
@@ -60,6 +60,7 @@ ${explainEntries}
    - 不要逐字翻译，要意译
    - 保持技术准确性
    - 不要编造无关解释
+${getMixedInputRules(inputLanguage)}
 
 ## 输出模式
 ${getModeInstruction(mode)}
@@ -77,6 +78,32 @@ ${getModeInstruction(mode)}
     }
   ]${mode === "beginner" ? ',\n  "beginnerExplanation": "面向初学者的通俗解释"' : ""}
 }`;
+}
+
+/**
+ * Get mixed Chinese-English input handling rules.
+ */
+function getMixedInputRules(inputLanguage: InputLanguage): string {
+  if (inputLanguage === "mixed") {
+    return `
+7. **中英混合输入处理**：
+   - 输入是中文开发者常见的中英混合表达，不要把整句改写成僵硬的书面语
+   - 保留已有的自然中文表达，不要重复解释
+   - 翻译英文技术片段为中文术语（如 hook → Hook，component → 组件）
+   - 统一术语风格：如果输入中已有中文术语，沿用；如果用英文，按术语表翻译
+   - 代码、inline code、命令、路径仍然保护不翻译
+   - 输出风格应像中文开发者的技术笔记，不像机器翻译`;
+  }
+
+  if (inputLanguage === "chinese") {
+    return `
+7. **纯中文输入处理**：
+   - 输入已是中文，主要是术语统一和润色
+   - 确保技术术语使用业界通用表达
+   - 不要过度翻译或改变表达风格`;
+  }
+
+  return "";
 }
 
 function getModeInstruction(mode: OutputMode): string {
